@@ -12,8 +12,7 @@
   <main class="page">
     <section class="contact-card" aria-labelledby="contact-title">
       <div class="contact-card__intro">
-        <p class="eyebrow">Облачный портал университета</p>
-        <h1 id="contact-title">Форма обратной связи</h1>
+        <h1 id="contact-title">Форма обратной связи СПбГУПТД</h1>
         <p>Заполните поля — сообщение будет проверено и передано администратору сайта.</p>
 
         <ul class="advantages">
@@ -21,6 +20,8 @@
           <li>Безопасное хранение токена Telegram</li>
           <li>Публикация по внешнему HTTPS-адресу</li>
         </ul>
+
+        <p class="author">Выполнил: Селезнев Александр, группа 4-МД-5</p>
       </div>
 
       <form id="contact-form" class="contact-form" novalidate>
@@ -38,11 +39,28 @@
         </div>
 
         <div class="field">
+          <label for="group">Номер группы <span aria-hidden="true">*</span></label>
+          <input id="group" name="group" type="text" minlength="2" maxlength="15"
+                 placeholder="0000" pattern="[0-9A-Za-zА-Яа-яЁё/\-]{2,15}" required>
+          <small>Буквы, цифры, дефис или косая черта.</small>
+        </div>
+
+        <div class="field">
           <label for="phone">Телефон</label>
           <input id="phone" name="phone" type="tel" maxlength="25"
                  autocomplete="tel" placeholder="+7 900 000-00-00"
                  pattern="[0-9+() -]{7,25}">
           <small>Необязательное поле.</small>
+        </div>
+
+        <div class="field">
+          <label for="topic">Тема обращения <span aria-hidden="true">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="" selected disabled>Выберите тему</option>
+            <option>Учебный вопрос</option>
+            <option>Техническая проблема</option>
+            <option>Другое</option>
+          </select>
         </div>
 
         <div class="field">
