@@ -2,8 +2,12 @@ const limits = {
   name: 60,
   email: 120,
   phone: 25,
+  group: 15,
   message: 1500
 };
+
+const topics = ["Учебный вопрос", "Техническая проблема", "Другое"];
+const groupPattern = /^[0-9A-Za-zА-Яа-яЁё/-]{2,15}$/;
 
 function json(data, status = 200) {
   return Response.json(data, {
@@ -63,6 +67,8 @@ export default {
     const name = normalize(body.name, limits.name);
     const email = normalize(body.email, limits.email).toLowerCase();
     const phone = normalize(body.phone, limits.phone);
+    const group = normalize(body.group, limits.group);
+    const topic = normalize(body.topic, 40);
     const message = normalize(body.message, limits.message);
     const consent = body.consent === true;
 
@@ -71,6 +77,12 @@ export default {
     }
     if (!isEmail(email)) {
       return json({ error: "Укажите корректный адрес электронной почты." }, 400);
+    }
+    if (!groupPattern.test(group)) {
+      return json({ error: "Укажите корректный номер группы." }, 400);
+    }
+    if (!topics.includes(topic)) {
+      return json({ error: "Выберите тему обращения из списка." }, 400);
     }
     if (!isPhone(phone)) {
       return json({ error: "Проверьте формат телефона." }, 400);
@@ -99,8 +111,10 @@ export default {
       "📩 Новое обращение с сайта",
       "",
       `Имя: ${name}`,
+      `Группа: ${group}`,
       `Email: ${email}`,
       `Телефон: ${phone || "не указан"}`,
+      `Тема: ${topic}`,
       "",
       "Сообщение:",
       message,
